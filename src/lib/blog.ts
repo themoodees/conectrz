@@ -1,12 +1,13 @@
 import type { BlogPost } from "@/content/blog/types";
 import { howToFindAndHireInfluencersInJapan } from "@/content/blog/how-to-find-and-hire-influencers-in-japan";
+import { influencerMarketingJapanGuide } from "@/content/blog/influencer-marketing-japan-guide";
 
 /*
  * The only place that knows where posts come from. Pages call these functions
  * and nothing else, so the source can change later (for example to a database
  * with an admin editor) without touching the pages.
  */
-const POSTS: BlogPost[] = [howToFindAndHireInfluencersInJapan];
+const POSTS: BlogPost[] = [influencerMarketingJapanGuide, howToFindAndHireInfluencersInJapan];
 
 /** All posts, newest first. */
 export function getAllPosts(): BlogPost[] {
