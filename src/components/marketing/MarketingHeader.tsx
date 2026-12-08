@@ -27,6 +27,9 @@ export async function MarketingHeader({ isSignedIn }: { isSignedIn: boolean }) {
           <Link href="/faq" className="px-3 py-2 text-sm font-medium text-muted hover:text-ink">
             {t("faq")}
           </Link>
+          <Link href="/blog" className="px-3 py-2 text-sm font-medium text-muted hover:text-ink">
+            {t("blog")}
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
           <LanguageSwitcher className="hidden min-[480px]:block" />
