@@ -1,13 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 /*
  * Renders the small Markdown subset used by blog posts:
  *   ## / ### headings, paragraphs, "- " bullet lists, "1. " numbered lists,
- *   **bold**, *italic* and [links](https://… or /path).
+ *   **bold**, *italic*, [links](https://… or /path), and images on a line of
+ *   their own: ![alt text](/blog/file.webp). Images must be files of this site
+ *   (a path starting with "/") saved at 1600x900, like the cover.
  * Everything is built as React elements (never raw HTML), so post text cannot
  * inject markup. Anything else is shown as plain text.
  */
+
+const IMAGE = /^!\[([^\]]+)\]\((\/[^/)\s][^)\s]*)\)$/;
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)\s]+\))/g;
 
@@ -94,6 +99,22 @@ export function MarkdownBody({ source }: { source: string }) {
                 <li key={i}>{renderInline(line.replace(/^\d+\. /, ""))}</li>
               ))}
             </ol>
+          );
+        }
+        const image = lines.length === 1 ? IMAGE.exec(first.trim()) : null;
+        if (image) {
+          const [, alt, src] = image;
+          return (
+            <figure key={index} className="py-2">
+              <Image
+                src={src}
+                alt={alt}
+                width={1600}
+                height={900}
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="aspect-video w-full rounded-card object-cover"
+              />
+            </figure>
           );
         }
         return <p key={index}>{renderInline(lines.join(" "))}</p>;
