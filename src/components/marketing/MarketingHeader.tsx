@@ -3,15 +3,16 @@ import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { buttonClass } from "@/components/ui/buttonStyles";
 import { Logo } from "@/components/ui/Logo";
+import { MarketingMobileMenu } from "./MarketingMobileMenu";
 
 /** Public header. Signed-in visitors get a shortcut into the app instead of sign-in links. */
 export async function MarketingHeader({ isSignedIn }: { isSignedIn: boolean }) {
   const t = await getTranslations("nav");
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-page items-center gap-6 px-4 md:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-page items-center gap-2 px-4 sm:gap-6 md:px-6 lg:px-8">
         <Logo href="/" />
-        <nav aria-label={t("main")} className="hidden gap-1 md:flex">
+        <nav aria-label={t("main")} className="hidden gap-1 lg:flex">
           <Link href="/#brands" className="px-3 py-2 text-sm font-medium text-muted hover:text-ink">
             {t("forBrands")}
           </Link>
@@ -39,7 +40,14 @@ export async function MarketingHeader({ isSignedIn }: { isSignedIn: boolean }) {
             </Link>
           ) : (
             <>
-              <Link href="/login" className={buttonClass({ variant: "ghost", size: "sm" })}>
+              <Link
+                href="/login"
+                className={buttonClass({
+                  variant: "ghost",
+                  size: "sm",
+                  className: "max-sm:hidden",
+                })}
+              >
                 {t("signIn")}
               </Link>
               <Link href="/signup" className={buttonClass({ size: "sm" })}>
@@ -47,6 +55,18 @@ export async function MarketingHeader({ isSignedIn }: { isSignedIn: boolean }) {
               </Link>
             </>
           )}
+          <MarketingMobileMenu
+            links={[
+              { href: "/#brands", label: t("forBrands") },
+              { href: "/#creators", label: t("forCreators") },
+              { href: "/pricing", label: t("pricing") },
+              { href: "/faq", label: t("faq") },
+              { href: "/blog", label: t("blog") },
+            ]}
+            signIn={isSignedIn ? undefined : { href: "/login", label: t("signIn") }}
+            openLabel={t("openMenu")}
+            closeLabel={t("closeMenu")}
+          />
         </div>
       </div>
     </header>
