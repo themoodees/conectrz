@@ -5,6 +5,7 @@
     "forCreators": "クリエイターの方へ",
     "pricing": "料金",
     "faq": "よくある質問",
+    "blog": "ブログ",
     "signIn": "ログイン",
     "getStarted": "はじめる",
     "openApp": "Conectrz を開く",
@@ -14,6 +15,21 @@
     "legalNotice": "特定商取引法に基づく表記",
     "contact": "お問い合わせ",
     "language": "言語"
+  },
+  "blog": {
+    "metaTitle": "ブログ",
+    "metaDescription": "日本在住のクリエイターを探し、依頼し、一緒に仕事をするためのブランド向けガイドです。",
+    "eyebrow": "ブログ",
+    "title": "日本のクリエイターと働くために",
+    "subtitle": "日本のオーディエンスにリーチしたいブランド向けの実践ガイドです。",
+    "languageNote": "記事は現在、英語のみで公開しています。",
+    "empty": "記事はまだありません。もうしばらくお待ちください。",
+    "readArticle": "記事を読む",
+    "minRead": "読了目安 {minutes} 分",
+    "allArticles": "記事一覧",
+    "ctaTitle": "日本のクリエイターを探してみませんか？",
+    "ctaText": "Conectrz は、日本在住のクリエイターをジャンル・言語・地域で探し、UGCやコラボレーションについて直接連絡できるプラットフォームです。",
+    "ctaButton": "企業アカウントを作成"
   },
   "home": {
     "hero": {

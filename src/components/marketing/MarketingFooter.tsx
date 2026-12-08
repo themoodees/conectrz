@@ -26,6 +26,9 @@ export async function MarketingFooter() {
           <Link href="/faq" className="hover:text-ink">
             {t("faq")}
           </Link>
+          <Link href="/blog" className="hover:text-ink">
+            {t("blog")}
+          </Link>
           <Link href="/login" className="hover:text-ink">
             {t("signIn")}
           </Link>

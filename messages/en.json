@@ -5,6 +5,7 @@
     "forCreators": "For creators",
     "pricing": "Pricing",
     "faq": "FAQ",
+    "blog": "Blog",
     "signIn": "Sign in",
     "getStarted": "Get started",
     "openApp": "Open Conectrz",
@@ -14,6 +15,20 @@
     "legalNotice": "Legal notice",
     "contact": "Contact",
     "language": "Language"
+  },
+  "blog": {
+    "metaTitle": "Blog",
+    "metaDescription": "Practical guides for brands that want to find, hire and work with creators who live in Japan.",
+    "eyebrow": "Blog",
+    "title": "Working with creators in Japan",
+    "subtitle": "Practical guides for brands that want to reach Japanese audiences.",
+    "empty": "No articles yet. Check back soon.",
+    "readArticle": "Read article",
+    "minRead": "{minutes} min read",
+    "allArticles": "All articles",
+    "ctaTitle": "Ready to look for creators in Japan?",
+    "ctaText": "Conectrz is a platform where brands can browse creators who live in Japan by niche, language and location, and contact them directly for UGC and collaborations.",
+    "ctaButton": "Create a company account"
   },
   "home": {
     "hero": {
