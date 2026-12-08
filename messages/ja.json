@@ -1,6 +1,8 @@
 {
   "nav": {
     "main": "メインメニュー",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
     "forBrands": "ブランドの方へ",
     "forCreators": "クリエイターの方へ",
     "pricing": "料金",

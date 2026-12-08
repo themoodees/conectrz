@@ -1,6 +1,8 @@
 {
   "nav": {
     "main": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "forBrands": "For brands",
     "forCreators": "For creators",
     "pricing": "Pricing",
