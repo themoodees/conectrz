@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/content/blog/types";
 import { howToFindAndHireInfluencersInJapan } from "@/content/blog/how-to-find-and-hire-influencers-in-japan";
+import { japanAdvertisingLocalization } from "@/content/blog/japan-advertising-localization";
 import { influencerMarketingJapanGuide } from "@/content/blog/influencer-marketing-japan-guide";
 import { ugcCreatorsJapan } from "@/content/blog/ugc-creators-japan";
 
@@ -9,6 +10,7 @@ import { ugcCreatorsJapan } from "@/content/blog/ugc-creators-japan";
  * with an admin editor) without touching the pages.
  */
 const POSTS: BlogPost[] = [
+  japanAdvertisingLocalization,
   ugcCreatorsJapan,
   influencerMarketingJapanGuide,
   howToFindAndHireInfluencersInJapan,
