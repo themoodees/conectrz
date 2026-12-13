@@ -77,6 +77,25 @@ const creatorPreviews = [
   <ChatPreview key="c" />,
 ];
 
+/** Who Conectrz is, for search engines and AI assistants (schema.org). */
+const SITE_STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Conectrz",
+    url: "https://conectrz.com",
+    logo: "https://conectrz.com/logo.png",
+    description:
+      "Conectrz is a platform where brands from anywhere in the world find and contact UGC creators, influencers and other content creators who live in Japan.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Conectrz",
+    url: "https://conectrz.com",
+  },
+];
+
 /** Public homepage. Copy lives in components/marketing/homeContent.ts. */
 export default async function HomePage() {
   const t = await getTranslations("home");
@@ -95,6 +114,12 @@ export default async function HomePage() {
       <MarketingHeader isSignedIn={isSignedIn} />
 
       <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(SITE_STRUCTURED_DATA).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div

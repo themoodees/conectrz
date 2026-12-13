@@ -26,4 +26,11 @@ export interface BlogPost {
   ogImage: string;
   /** Markdown. Do not repeat the title as an H1: the page renders it. */
   body: string;
+  /**
+   * Optional questions and short answers, shown after the body under
+   * "Frequently asked questions" and added to the page as FAQPage data for
+   * search engines and AI assistants. Answers may use the inline Markdown of
+   * the body (bold, italic, links).
+   */
+  faq?: { question: string; answer: string }[];
 }

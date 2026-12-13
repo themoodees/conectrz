@@ -13,6 +13,14 @@ import { getSupabaseSession } from "@/lib/data/session";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Markdown answer to plain text for structured data: keeps link text, drops ** and *. */
+function plainText(markdown: string) {
+  return markdown
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1");
+}
+
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
@@ -45,7 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
   const t = await getTranslations("blog");
   const isSignedIn = isMockMode ? false : Boolean((await getSupabaseSession()).user);
 
-  const structuredData = {
+  const article = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
@@ -57,6 +65,18 @@ export default async function BlogPostPage({ params }: Props) {
     author: { "@type": "Organization", name: "Conectrz" },
     publisher: { "@type": "Organization", name: "Conectrz", url: "https://conectrz.com" },
   };
+  const faq = post.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: plainText(item.answer) },
+        })),
+      }
+    : null;
+  const structuredData = faq ? [article, faq] : article;
 
   return (
     <>
@@ -97,6 +117,17 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-10">
             <MarkdownBody source={post.body} />
           </div>
+
+          {post.faq?.length ? (
+            <section className="mt-12">
+              <MarkdownBody
+                source={[
+                  "## Frequently asked questions",
+                  ...post.faq.map((item) => `### ${item.question}\n\n${item.answer}`),
+                ].join("\n\n")}
+              />
+            </section>
+          ) : null}
 
           <aside className="mt-14 rounded-card bg-primary-light p-6 md:p-8">
             <h2 className="text-2xl font-semibold text-ink">{t("ctaTitle")}</h2>
