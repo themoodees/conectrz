@@ -15,8 +15,12 @@ const PUBLIC_PATHS = [
   "/privacy",
   "/legal-notice",
 ];
+/** Files for search engines and AI assistants: must never redirect to /login. */
+const PUBLIC_FILES = ["/robots.txt", "/sitemap.xml", "/llms.txt"];
 const isPublicPath = (pathname: string) =>
-  pathname === "/" || PUBLIC_PATHS.some((path) => pathname.startsWith(path));
+  pathname === "/" ||
+  PUBLIC_FILES.includes(pathname) ||
+  PUBLIC_PATHS.some((path) => pathname.startsWith(path));
 
 /**
  * Keeps the Supabase session fresh and sends signed-out visitors to /login.
