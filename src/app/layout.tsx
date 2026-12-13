@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { Inter, Urbanist } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 /*
@@ -49,6 +50,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={locale} className={`${urbanist.variable} ${inter.variable}`}>
       {/* Google Tag Manager: production only, so local and preview work never sends hits. */}
       {process.env.NODE_ENV === "production" && <GoogleTagManager gtmId="GTM-MFVS9ZP6" />}
+      {/* OpenAI ads pixel: production only, same as GTM. */}
+      {process.env.NODE_ENV === "production" && (
+        <Script id="openai-pixel" strategy="afterInteractive">
+          {`!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"1gfNv89Stes4hNY6rk5bw4",debug:true});`}
+        </Script>
+      )}
       <body className="min-h-dvh">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <SignupEvent />
