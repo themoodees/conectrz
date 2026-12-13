@@ -39,7 +39,11 @@ export const metadata: Metadata = {
     title: "Conectrz",
     description:
       "Discover and connect with creators living in Japan — UGC, influencer and content creators.",
-    images: [{ url: "/logo.png" }],
+    images: [{ url: "/og-image.png", width: 642, height: 642, alt: "Conectrz" }],
+  },
+  twitter: {
+    card: "summary",
+    images: ["/og-image.png"],
   },
 };
 
