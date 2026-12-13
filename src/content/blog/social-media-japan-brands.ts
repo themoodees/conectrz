@@ -7,12 +7,12 @@ export const socialMediaJapanBrands: BlogPost = {
     "How Instagram, TikTok, X, YouTube and LINE are used in Japan, and how foreign brands can choose the right platform for creator campaigns.",
   date: "2026-12-13",
   cover: {
-    src: "/blog/social-media-japan-brands.webp",
-    alt: "Two young Japanese women laughing as they walk down a tree-lined shopping street in Tokyo, one filming with a phone on a handheld gimbal, the other holding a phone and a small paper bag.",
+    src: "/blog/social-media-japan-brands-cover.webp",
+    alt: "A brand manager and a Japanese creator planning a campaign at a table in a Tokyo office, looking at a short vertical video on a phone, with printed creator photos and a whiteboard mapping Instagram, TikTok, X and YouTube.",
     width: 1600,
     height: 900,
   },
-  ogImage: "/blog/social-media-japan-brands-og.jpg",
+  ogImage: "/blog/social-media-japan-brands-cover-og.jpg",
   body: `
 When a foreign brand plans its first creator campaign in Japan, one of the first questions is where to run it. The answer is rarely the same as at home. People in Japan use social platforms in their own ways, and a channel that works well in your home market may play a different role in Japan.
 
@@ -33,6 +33,8 @@ Instagram is a visual platform. People use it to discover products, save ideas a
 **Good fit for:** beauty, fashion, food, interiors, travel and lifestyle products, where how something looks matters.
 
 **Keep in mind:** posts that people save are often ones that teach something. Practical, detailed content tends to do better than pure brand imagery.
+
+![Two Japanese creators laughing as they film authentic on-the-go short-form video in a Tokyo neighbourhood, one holding a phone on a handheld gimbal, the other a phone and a small paper bag.](/blog/social-media-japan-brands-street.webp)
 
 ## TikTok
 
